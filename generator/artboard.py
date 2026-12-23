@@ -1,5 +1,6 @@
 import sys, json, html as H
-sys.path.insert(0, '/home/claude/grim')
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from layout import html_box, WEB
 
 FONTS = {
@@ -33,7 +34,7 @@ if __name__ == '__main__':
     n = int(sys.argv[1])
     if n == 1:
         import text1, page1
-        meta = json.load(open('/home/claude/grim/out/p1_meta.json'))
+        meta = json.load(open(OUT + 'p1_meta.json'))
         print(page(1, 'Tabula VIII — Of an Outage Delayed by Authority', text1.boxes(meta), text1.PAL, page1.PAPER, page1.INK,
                    '/_blob/76289767766b580325e73a90ac2fc661',
                    'Engraved plate: an escalation route runs down from the NOC through a required gate and a horned executive triangle, waits on a ladder, then reaches technical dispatch, the field crew and the fiber break in the ground. A red added route leaves just below the NOC and arrives directly at dispatch. Rulers mark the two measured intervals; cipher inscriptions run up the margins.',

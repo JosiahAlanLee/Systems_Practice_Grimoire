@@ -5,7 +5,8 @@ import random
 import re
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 import pdfbuild as P
 from pdfbuild import board, place, page_html, etext_body, PW, PH
 import etext as L

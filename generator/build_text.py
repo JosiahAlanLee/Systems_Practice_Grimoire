@@ -3,12 +3,13 @@ import json
 import re
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 import leaf
 import hands as Hd
 from preview import compose
 
-OUT = "/home/claude/grim/out/text/"
+OUT = OUT + "text/"
 PAL = {"red": leaf.RED, "ink": leaf.INK}
 ZW = "​"
 

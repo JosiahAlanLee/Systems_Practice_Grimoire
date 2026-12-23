@@ -4,7 +4,8 @@ import math
 import random
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from core import Doc, catmull, path_len, point_at, offset_line, arc_pts, bezier
 from marks import *
 import cipher
@@ -235,6 +236,6 @@ def build(seed=SEED, keep=None, glosses=None):
 
 if __name__ == "__main__":
     doc, meta = build()
-    open("/home/claude/grim/out/p1_plate.svg", "w").write(doc.svg())
-    json.dump(meta, open("/home/claude/grim/out/p1_meta.json", "w"))
+    open(OUT + "p1_plate.svg", "w").write(doc.svg())
+    json.dump(meta, open(OUT + "p1_meta.json", "w"))
     print("ok")

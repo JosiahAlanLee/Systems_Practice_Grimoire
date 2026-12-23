@@ -2,7 +2,8 @@
 import math
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from shapely.geometry import Polygon, Point, LineString, box
 from shapely.ops import unary_union
 from core import arc_pts, hatch_lines, bezier, vesica

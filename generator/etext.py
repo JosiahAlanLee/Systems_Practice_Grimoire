@@ -4,7 +4,8 @@ import math
 import random
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from core import Doc
 from marks import *
 import hands as Hd
@@ -22,7 +23,7 @@ SLACK = 1.005               # Chromium with the local font files measures within
 PICA, PICA_SC, ENG, ENG_SC = "IM FELL DW Pica", "IM FELL DW Pica SC", "IM FELL English", "IM FELL English SC"
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"]
 
-SECS = json.load(open("/home/claude/grim/src/rev5_sections.json"))
+SECS = json.load(open(SRC + "rev5_sections.json"))
 BYTITLE = {s["title"]: s for s in SECS}
 
 

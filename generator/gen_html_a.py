@@ -1,8 +1,9 @@
 import json, sys
-sys.path.insert(0, '/home/claude/grim')
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from artboard2 import page
 import hands as Hd
-O = '/home/claude/grim/out/'
+O = OUT
 v8 = json.load(open(O+'v2_viii_boxes.json')); v3 = json.load(open(O+'v2_iii_boxes.json')); v13 = json.load(open(O+'v2_xiii_boxes.json'))
 P8 = {'red': Hd.RED, 'ink': Hd.INK}
 import v2_iii, v2_xiii

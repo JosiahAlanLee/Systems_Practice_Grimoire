@@ -3,7 +3,8 @@ import math
 import random
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from core import Doc, merge, catmull, path_len, point_at, offset_line, arc_pts, bezier
 from marks import *
 import cipher
