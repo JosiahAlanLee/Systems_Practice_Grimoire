@@ -5,16 +5,15 @@ import re
 import sys
 from urllib.parse import quote
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from layout import html_box
 import etext as L
 
-SCR = "/tmp/claude-0/-home-claude/f25d994f-f4dc-5e27-83bc-deb2f1661cca/scratchpad/"
 PROJ = SCR + "canvas/project/"
 ASSETS = SCR + "canvas/assets/"
 WORK = SCR + "pdf/"
-FONTDIR = "/home/claude/fonts/"
-ETEXT = "/home/claude/grim/out/etext/"
+ETEXT = OUT + "etext/"
 PW, PH = 1200, 1600
 SCALE = 0.496                      # 6.2 in = 595.2 css px over 1200 units
 PAGE_IN = (6.2, 8.2667)
@@ -87,9 +86,9 @@ def blob_map():
         "9d7453f62877e44ff32b7c47acf0a9bd": "v2_xiii_verso.svg",
         "dd0e4902c40482cc9df1563b9986f7ce": "v2_keyslip.svg",
     }
-    for k, v in _pairs(open("/home/claude/grim/gen_html_b.py").read(), "BLOB").items():
+    for k, v in _pairs(open(GRIM + "gen_html_b.py").read(), "BLOB").items():
         m[v] = k + ".svg"
-    for k, v in _pairs(open("/home/claude/grim/gen_html_c.py").read(), "B").items():
+    for k, v in _pairs(open(GRIM + "gen_html_c.py").read(), "B").items():
         m[v] = "v3_" + k + ".svg"
     for v in m.values():
         assert os.path.exists(ASSETS + v), v

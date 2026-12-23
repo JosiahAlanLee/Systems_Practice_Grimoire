@@ -7,9 +7,9 @@ style flags: 'i' italic, 'sc' small-caps family, 'red' rubric colour, 'br' parag
 import html
 import math
 
+from build_paths import FONTDIR
 from PIL import ImageFont
 
-FONTDIR = "/home/claude/fonts/"
 FILES = {
     ("IM FELL English", ""): "IMFeENrm28P.ttf",
     ("IM FELL English", "i"): "IMFeENit28P.ttf",

@@ -3,7 +3,8 @@ import math
 import random
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from shapely.geometry import Polygon
 from core import Doc, arc_pts, bezier, catmull, offset_line, path_len, point_at, lattice
 from marks import *
