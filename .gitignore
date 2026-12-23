@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .venv-plotter/
+generator/out/prev/
+pdf/*
+!pdf/Clavicula_Matricis_ereader.pdf

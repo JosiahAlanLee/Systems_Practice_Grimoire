@@ -1,0 +1,7 @@
+# Python dependencies for generator/build.py; install separately in your environment.
+Pillow
+cairosvg
+shapely
+fontTools
+pypdf
+playwright
