@@ -4,7 +4,8 @@ import math
 import random
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from core import arc_pts, spiral_pts, catmull, path_len, point_at
 from marks import *
 import hands as Hd

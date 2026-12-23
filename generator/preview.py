@@ -1,8 +1,9 @@
 import sys, re, json, importlib
-sys.path.insert(0, '/home/claude/grim')
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 import cairosvg
 from layout import preview_svg, box_height
-P = '/tmp/claude-0/-home-claude/f25d994f-f4dc-5e27-83bc-deb2f1661cca/scratchpad/prev/'
+P = OUT + 'prev/'
 
 def compose(plate_svg, boxes, pal, paper, W, H, name, guides=False):
     from PIL import Image, ImageDraw
@@ -46,8 +47,8 @@ if __name__ == '__main__':
                    ("field crew", 408, yF + 26, 9.5, "right"), ("added route", 618, 333, 9.5, "left")]
         doc, meta = page1.build(keep=keep, glosses=glosses)
         sv = doc.svg()
-        open('/home/claude/grim/out/p1_plate.svg', 'w').write(sv)
-        json.dump(meta, open('/home/claude/grim/out/p1_meta.json', 'w'))
+        open(OUT + 'p1_plate.svg', 'w').write(sv)
+        json.dump(meta, open(OUT + 'p1_meta.json', 'w'))
         for b in bx:
             hh = box_height(b)
             if b['id'] in ('body','lede','title'):
@@ -59,7 +60,7 @@ if __name__ == '__main__':
         import page2, text2
         doc, meta = page2.build()
         sv = doc.svg()
-        open('/home/claude/grim/out/p2_plate.svg', 'w').write(sv)
+        open(OUT + 'p2_plate.svg', 'w').write(sv)
         bx = text2.boxes(meta)
         for b in bx:
             if b['id'] in ('lede','mark','orient','cap0','cap4','cap8'):
@@ -71,7 +72,7 @@ if __name__ == '__main__':
         import page3, text3
         doc, meta = page3.build()
         sv = doc.svg()
-        open('/home/claude/grim/out/p3_plate.svg', 'w').write(sv)
+        open(OUT + 'p3_plate.svg', 'w').write(sv)
         bx = text3.boxes(meta)
         for b in bx:
             if b['id'] in ('body','legend','foot'):

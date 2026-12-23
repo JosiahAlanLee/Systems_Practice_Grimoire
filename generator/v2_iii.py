@@ -5,7 +5,8 @@ import math
 import random
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from shapely.geometry import Polygon, Point, LineString, box as sbox
 from shapely.ops import unary_union
 from shapely import affinity
