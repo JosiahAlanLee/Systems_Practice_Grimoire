@@ -2,7 +2,8 @@
 import html as H
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from layout import html_box, WEB
 
 GF = {

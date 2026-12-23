@@ -4,12 +4,13 @@ import os
 import re
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 import etext as L
 import hands as Hd
 from preview import compose
 
-OUT = "/home/claude/grim/out/etext/"
+OUT = OUT + "etext/"
 PAL = {"red": L.RED, "ink": L.INK}
 ZW = "​"
 

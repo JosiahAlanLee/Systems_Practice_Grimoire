@@ -2,12 +2,13 @@
 import json
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from artboard2 import page
 import hands as Hd
 
-O = "/home/claude/grim/out/"
-PROJ = "/tmp/claude-0/-home-claude/f25d994f-f4dc-5e27-83bc-deb2f1661cca/scratchpad/canvas/project/"
+O = OUT
+PROJ = SCR + "canvas/project/"
 B = {
     "title": "9f9267f32668f644e7e1bad16e22ed55", "index": "3bd355613d03d4d7a48f837fb8257559",
     "proem_1": "e7d5677092ba31b8c961d748be0bb626", "i_face": "6ab17bade0ae250e5150c7210ce8b0da",

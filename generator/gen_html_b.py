@@ -2,11 +2,12 @@
 import json
 import sys
 
-sys.path.insert(0, "/home/claude/grim")
+from build_paths import GENERATOR, GRIM, OUT, SRC, FONTDIR, SCR
+sys.path.insert(0, str(GENERATOR))
 from artboard2 import page
 import hands as Hd
 
-O = "/home/claude/grim/out/"
+O = OUT
 P = {"red": Hd.RED, "ink": Hd.INK}
 BLOB = {
     "ii_face": "37fdcbcc211f39de64df9363526b82db", "ii_verso": "ca4803e874593929c25313e3fb5f8ba4",
